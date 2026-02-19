@@ -2662,44 +2662,48 @@
         let slideshowInterval;
         let currentSlide = 0;
 
-        // Generate memory cards
-        // memories.forEach((memory, index) => {
-        //   const memoryCard = document.createElement("div");
-        //   memoryCard.className = "memory-card";
-        //   memoryCard.style.setProperty(
-        //     "--rotate",
-        //     `${memory.rotationAngle}deg`
-        //   );
+       // Generate memory cards
+memories.forEach((memory, index) => {
+  const memoryCard = document.createElement("div");
+  memoryCard.className = "memory-card";
+  memoryCard.style.setProperty(
+    "--rotate",
+    `${memory.rotationAngle}deg`
+  );
 
-          const tapeElement = document.createElement("div");
-          tapeElement.className = "card-tape";
-          tapeElement.style.setProperty(
-            "--rotate",
-            `${memory.rotationAngle * 2}deg`
-          );
+  const tapeElement = document.createElement("div");
+  tapeElement.className = "card-tape";
+  tapeElement.style.setProperty(
+    "--rotate",
+    `${memory.rotationAngle * 2}deg`
+  );
 
-          const imgElement = document.createElement("img");
-          imgElement.className = "memory-img";
-          imgElement.src = memory.image;
-          imgElement.alt = `Memory ${index + 1}`;
+  const imgElement = document.createElement("img");
+  imgElement.className = "memory-img";
+  imgElement.src = memory.image;
+  imgElement.alt = `Memory ${index + 1}`;
 
-          const captionElement = document.createElement("div");
-          captionElement.className = "memory-caption";
-          captionElement.textContent = memory.caption;
+  const captionElement = document.createElement("div");
+  captionElement.className = "memory-caption";
+  captionElement.textContent = memory.caption;
 
-          const stickerElement = document.createElement("div");
-          stickerElement.className = "card-sticker";
-          stickerElement.innerHTML = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="50" fill="#ff6ec4" />
-                    <text x="50" y="65" font-family="Arial" font-size="40" text-anchor="middle" fill="white">${memory.emoji}</text>
-                </svg>`;
+  const stickerElement = document.createElement("div");
+  stickerElement.className = "card-sticker";
+  stickerElement.innerHTML = `
+    <svg viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="50" fill="#ff6ec4" />
+      <text x="50" y="65" font-size="40" text-anchor="middle" fill="white">
+        ${memory.emoji}
+      </text>
+    </svg>
+  `;
 
-          memoryCard.appendChild(tapeElement);
-          memoryCard.appendChild(imgElement);
-          memoryCard.appendChild(captionElement);
-          memoryCard.appendChild(stickerElement);
-          galleryElement.appendChild(memoryCard);
-        });
+  memoryCard.appendChild(tapeElement);
+  memoryCard.appendChild(imgElement);
+  memoryCard.appendChild(captionElement);
+  memoryCard.appendChild(stickerElement);
+  galleryElement.appendChild(memoryCard);
+});
 
         // Make slideshow controls visible
         document.querySelector(".slideshow-controls").style.opacity = "1";
